@@ -24,14 +24,21 @@ an ordered, checkable list `sdd-implement` will execute one at a time.
 - [ ] T1: <concrete, single-purpose task>
       Verifies: <requirement # from spec.md, if applicable>
 - [ ] T2: <...>
+
+## Manual checks (run by me after all tasks above are done)
+- [ ] M1: <steps and expected result from plan.md>
+      Verifies: <task # and requirement # it covers>
 ```
 
    Rules for generating tasks:
    - Respect `plan.md`'s Sequencing notes for ordering.
-   - Every test/eval named in the plan's Test/Eval Strategy becomes its own
-     task, placed immediately after the implementation task it verifies —
+   - Every test or eval named in the plan's Test/Eval Strategy becomes its
+     own task, placed immediately after the implementation task it verifies —
      not batched at the end. Implementation and its verification travel
      together.
+   - Manual checks are the one exception: they go in the separate
+     `## Manual checks` list at the end, so the agent can finish all
+     automated work without stopping. Each one names the task it verifies.
    - Keep tasks small enough that each is independently checkable (a single
      file or a single function, not "build the checkout flow").
    - Do not add tasks for anything not traceable to spec.md or plan.md.
@@ -46,6 +53,6 @@ its `## Changelog` (e.g. `- YYYY-MM-DD: requirement 3 changed: <what and why> (f
 during tasks)`), update plan.md if it's affected, then continue.
 
 ## Notes
-- If a plan.md requirement has no corresponding test/eval task, that's a
+- If a plan.md requirement has no corresponding test, eval or manual check task, that's a
   plan gap — flag it rather than silently generating an untested
   implementation task.

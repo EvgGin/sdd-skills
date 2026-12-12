@@ -47,8 +47,13 @@ Split into the two kinds the requirement needs:
   Every eval states its **sample size, scoring method and pass threshold**
   here, before implementation (e.g. "N=20, pass if ≥95% of action items are
   kept").
-Every functional requirement from spec.md must map to at least one test
-or eval here. If one doesn't, that's a gap — surface it, don't skip it.
+- **Manual checks** (human — run by me, not by the agent): anything a test
+  runner can't reach, like the running app, a clean install, or how
+  something looks (e.g. "a bad API key shows a readable error" → launch the
+  app with a bad key, read the message, fix the key, send again). Each check
+  lists exact steps and the expected result.
+Every functional requirement from spec.md must map to at least one test,
+eval or manual check here. If one doesn't, that's a gap — surface it, don't skip it.
 
 ## Sequencing notes
 Anything that must happen in a specific order — feeds into sdd-tasks.
@@ -71,6 +76,8 @@ continue. Never plan around a wrong spec silently.
 - If the plan would violate an architecture boundary from CLAUDE.md, do not
   "fix it quietly" — say so and propose the compliant alternative.
 - Prefer the smallest plan that satisfies every functional requirement.
+- Prefer tests, then evals. A manual check is only for what truly can't be
+  automated; it never replaces a test that could be written.
 - Eval thresholds are set here, before any results exist. They are never set
   or lowered after seeing a score; changing one is a plan amendment I approve.
 - The Test/Eval Strategy section is what `sdd-tasks` will convert into
