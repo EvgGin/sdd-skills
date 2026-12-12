@@ -1,0 +1,82 @@
+<!--
+How to use: copy this file to your project root as CLAUDE.md, replace every
+<placeholder>, and delete the example lines you don't need. The SDD skills
+read the "Locked decisions" and "Architecture boundaries" sections, so keep
+those two section names as they are.
+-->
+
+# <Project name> — Project Context
+
+<1-3 sentences: what this project is, who uses it, and what phase it's in
+(e.g. prototype, pilot, production).>
+<Optional: "Full architecture reference: `<path/to/doc.md>` — read it before
+planning any feature that touches <area>.">
+
+## Locked decisions — do not propose alternatives to these
+<The choices that are already made. The plan phase must work inside them;
+if a requirement seems to need something else, the agent stops and asks.>
+- <Language / framework, e.g. "TypeScript + React + Node">
+- <Storage, e.g. "PostgreSQL via <library>">
+- <External services, e.g. "payments via <provider>, called only from the server">
+- <Anything you never want re-debated, e.g. "no ORM", "no new runtime dependencies without asking">
+
+## Deliberately deferred — do not build unless explicitly asked
+<Things you know you'll need later but are out of scope now. Listing them
+stops the agent from "helpfully" building them early.>
+- <e.g. "multi-language support">
+- <e.g. "admin dashboard">
+
+**Gated deferrals** (deferred now, but they block a specific release):
+- <Item> — deferred for <current phase>, but **blocks <release / milestone>**.
+  <One line on why it matters.>
+
+## Architecture boundaries (non-negotiable)
+<Rules about what may talk to what. The plan phase checks every plan against
+these and stops instead of working around them.>
+- <e.g. "The UI never talks to the database directly — only through <API layer>.">
+- <e.g. "Secrets live only in <place>; never in the client or in logs.">
+- <e.g. "All calls to <external service> go through `<module>`.">
+
+## Workflow: Spec-Driven Development
+For any new feature or non-trivial change, follow the SDD flow — do not jump
+straight to code:
+1. `sdd-specify` → `specs/<NNN-slug>/spec.md` (what and why, no
+   implementation detail)
+2. `sdd-plan` → `specs/<NNN-slug>/plan.md` (how, respecting the locked
+   decisions and architecture boundaries above, including a Test/Eval
+   Strategy: tests, evals with pass thresholds set up front, and manual
+   checks for what can't be automated)
+3. `sdd-tasks` → `specs/<NNN-slug>/tasks.md` (ordered, checkable steps; each
+   test/eval right after the task it verifies; manual checks in a separate
+   list at the end)
+4. `sdd-implement` → executes tasks.md, writing code and its tests/evals
+   together. Never checks off a task whose verification didn't pass. Hands
+   the manual checks to me once all automated work is done.
+
+Each phase stops for my review before the next starts. Do not auto-chain
+phases unless I explicitly say "run the whole flow".
+
+**Whole-flow mode** (for prototypes or time-boxed work) skips only the review
+stops between phases. Verification rules still apply, manual checks still
+come to me at the end, and a spec amendment still needs my approval. When
+running in this mode:
+- Add a dated line to the spec's `## Changelog` when the run starts, e.g.
+  `- YYYY-MM-DD: whole flow run (review stops skipped: plan, tasks, implement)`.
+- Say so in the final summary, so it's clear which work wasn't reviewed
+  phase by phase.
+
+If a later phase finds the spec is wrong, stop, propose the change, and after
+I approve it add a dated line to the spec's `## Changelog`.
+
+Trivial changes (typo fixes, config tweaks, one-line bug fixes) skip SDD —
+just do them.
+
+## Technical debt
+- Keep one running list in `<TECH_DEBT.md>`: every deferred implementation,
+  known gap, or unresolved risk (e.g. a gated deferral above, a behavior that
+  couldn't be verified end to end, a manual check that couldn't be automated).
+  It keeps these visible instead of buried in one spec's plan.md.
+- Update it as items come up, not only when a spec is finished. An item from
+  a spec still in the plan or tasks phase belongs here too, marked as such.
+- Before adding an item, check it with me first — don't add one silently
+  just because something looks deferred.
