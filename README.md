@@ -30,7 +30,7 @@ There are bigger and more complete kits out there. This one is narrow on purpose
 | `sdd-specify` | `specs/<NNN-slug>/spec.md` | What to build and why. No implementation detail. |
 | `sdd-plan` | `plan.md` | How to build it, and how each requirement will be verified. |
 | `sdd-tasks` | `tasks.md` | A checklist of small tasks, each test or eval right after the task it verifies. |
-| `sdd-implement` | code, `eval-results.md` | Works through the list, one task at a time. |
+| `sdd-implement` | code, `eval-results.md`, `verification-changes.md` (if any) | Works through the list, one task at a time. |
 
 There's also a `CLAUDE.md.template`. The skills read two of its sections, **Locked decisions** and **Architecture boundaries**, so the agent doesn't re-debate your stack or quietly work around your rules.
 

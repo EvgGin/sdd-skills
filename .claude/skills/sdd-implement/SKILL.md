@@ -26,11 +26,18 @@ Execute `specs/<NNN-slug>/tasks.md` in order.
      unchecked until that check passes. Keep going with the next task.
    - If a test fails or an eval falls below its threshold, fix the
      implementation and re-run — do not check the task off and move on.
+   - Never make a check pass by changing the check: don't delete, skip or
+     weaken a test or eval, and don't lower its threshold or sample size.
+     If a test or eval itself looks wrong, stop and ask; changing it is a
+     plan amendment, not part of implementing.
    - If a task turns out to need something outside CLAUDE.md's locked
      decisions, stop and flag it rather than working around it.
 
 3. **After each task (or small batch), report** what was done and its
    verification result, so I can interrupt if something looks wrong.
+   List any change to a test or eval separately from the implementation
+   changes, and add each one to `specs/<NNN-slug>/verification-changes.md`
+   (format below).
 
 4. **When every automated task is done, hand over the manual checks.** If
    tasks.md has a `## Manual checks` list, stop and give me all of them at
@@ -60,6 +67,20 @@ Execute `specs/<NNN-slug>/tasks.md` in order.
   delete earlier rows: the history of failures is part of the evidence.
 - The threshold must match plan.md. If it seems wrong, stop and ask; changing
   it is a plan amendment, not something to adjust here.
+
+## verification-changes.md format
+
+```markdown
+# Verification changes: <Feature Name>
+
+| Date | Check | Change | Why | Approved |
+|---|---|---|---|---|
+| YYYY-MM-DD | T7: <test name> / E1: <eval name> | <what changed: assertion, threshold, sample size, removed> | <why the check was wrong> | yes, YYYY-MM-DD |
+```
+
+- Create the file only when the first change happens. Add a row for every
+  change; never edit or delete earlier rows.
+- A change to a threshold or sample size also updates plan.md.
 
 ## Spec amendment rule
 If implementation shows that spec.md is wrong or incomplete, stop. Propose
