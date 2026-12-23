@@ -24,7 +24,7 @@ It asked two questions before writing the spec. The answers given:
 
 If your run asks different questions, answer them in the same spirit: keep it simple, and keep the output to the six types.
 
-## 3. Approve the spec and run the rest
+## 3. Approve the spec and run the rest (with "Run the whole flow" mode)
 
 ```
 Spec approved. Run the whole flow. Answers to the spec's open questions:
