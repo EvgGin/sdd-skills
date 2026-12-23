@@ -42,7 +42,7 @@ Together, the skills and your `CLAUDE.md` are part of the agent's harness: the i
 git clone https://github.com/EvgGin/sdd-skills.git
 mkdir -p your-project/.claude/skills
 cp -r sdd-skills/.claude/skills/sdd-* your-project/.claude/skills/
-cp -n sdd-skills/CLAUDE.md.template your-project/CLAUDE.md
+[ -e your-project/CLAUDE.md ] || cp sdd-skills/CLAUDE.md.template your-project/CLAUDE.md
 ```
 
 Then replace the placeholders in `CLAUDE.md` with your project's own decisions.
