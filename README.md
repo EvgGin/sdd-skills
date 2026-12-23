@@ -86,7 +86,9 @@ By default, the flow stops for review after every phase. For prototypes or time-
 
 On the paper's spectrum from vibe coding to agentic engineering, strict mode sits at the agentic-engineering end; whole-flow mode drops the review stops but keeps the specs and the verification, which the paper calls the biggest difference between the two.
 
-<!-- After the 2026-12-22 dry run: add "## Example" linking to examples/<NNN-slug>/ -->
+## Example
+
+[`examples/001-classify-commit-type/`](examples/001-classify-commit-type/) is a real run of the skills on a toy feature: a small CLI that prints the conventional-commit type of a message. It has the spec, plan, tasks and eval results, done in whole-flow mode. The eval passed at exactly its threshold (16/20), and the misses are logged. There's no `verification-changes.md` because no test or eval was changed. The code is left out, since the point is the process.
 
 ## Known limitations (v0.1.0)
 
