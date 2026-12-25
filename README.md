@@ -91,7 +91,7 @@ On the paper's spectrum from vibe coding to agentic engineering, strict mode sit
 
 ## Example
 
-[`examples/001-classify-commit-type/`](examples/001-classify-commit-type/) is a real run of the skills on a toy feature: a small CLI that prints the conventional-commit type of a message. It has the spec, plan, tasks and eval results, done in whole-flow mode. The eval passed at exactly its threshold (16/20), and the misses are logged. There's no `verification-changes.md` because no test or eval was changed. The code is left out, since the point is the process. To rerun it, or demo the skills, follow [`PROMPTS.md`](examples/001-classify-commit-type/PROMPTS.md): the exact inputs, in order.
+[`examples/001-classify-commit-type/`](examples/001-classify-commit-type/) is a real run of the skills on a toy feature: a small CLI that prints the conventional-commit type of a message. It has the spec, plan, tasks and eval results, done in whole-flow mode. The eval passed with 17/20 against a threshold of 16, and the misses are logged. It appears twice in the results: once during implementation, and once in the final run that closes the spec after the manual check. There's no `verification-changes.md` because no test or eval was changed. The code is left out, since the point is the process. To rerun it, or demo the skills, follow [`PROMPTS.md`](examples/001-classify-commit-type/PROMPTS.md): the inputs, in order.
 
 ## Known limitations (v0.1.0)
 

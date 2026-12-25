@@ -1,6 +1,7 @@
-# Eval results: Classify Commit Type
+# Eval results: Commit Type Classifier
 
 | Date | Eval | Sample size | Threshold | Score | Result | Notes |
 |---|---|---|---|---|---|---|
-| 2026-12-22 | E1: classification quality | 20 without a prefix, 4 with | ≥16/20 (80%) without a prefix; 4/4 with | 16/20 (80%); 4/4 | pass | First run, exactly at the threshold. All 4 misses fell back to `chore` because no keyword matched: "Let users reset their password by email" (feat), "Show order total in the checkout sidebar" (feat), "Handle null user in session middleware" (fix), "Explain retry behaviour in the API guide" (docs). Nothing was tuned afterwards. |
-| 2026-12-22 | M1 (manual): clean install and fresh shell | manual | `docs` for "Fix typo in README" as an argument; `fix` for "fix: handle empty input" on stdin | `docs`; `fix` | pass | Run by the user: installed into a new virtual environment, then run from the home folder in a new terminal. |
+| 2026-12-25 | E1: type accuracy | 20 | ≥16/20 (80%) | 17/20 (85%) | pass | First run, no tuning. Three misses, all falling back to `chore`: "Login button does nothing on Safari" (fix), "Explain how to run the app locally" (docs), "Cover edge cases in the URL validator" (test). Prefixed, not scored: 4/4. |
+| 2026-12-25 | M1 (manual): fresh-shell install | manual | argument prints `docs`, piped input prints `feat` | Developer reported a pass; the pasted output shows `commit-type "Fix typo in README"` printing `docs` | pass | Pasted output covers the argument case only, run from the project folder. |
+| 2026-12-25 | E1: type accuracy | 20 | ≥16/20 (80%) | 17/20 (85%) | pass | Final verification run on the final code. Same three misses. Test suite also passed (36). |

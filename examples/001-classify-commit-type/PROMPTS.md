@@ -2,7 +2,7 @@
 
 These are the inputs that produced the files in this folder, in order. Use them to rerun the example or to demo the skills.
 
-**Your run won't match exactly.** The model may ask different questions, pick different keywords or write a different eval set, so the score can differ too. That's expected. What should stay the same is the process: questions before the spec, the threshold set in the plan before any code, every eval run logged, and the manual check left to you.
+**Your run won't match exactly.** The model may ask different questions, pick different keywords or write a different eval set, so the score can differ too. That's expected. What should stay the same is the process: questions before the spec, the threshold set in the plan before any code, every eval run logged, the manual check left to you, and one full run of all tests and evals before the spec is called complete.
 
 ## 1. Setup
 
@@ -29,8 +29,8 @@ If your run asks different questions, answer them in the same spirit: keep it si
 ```
 Spec approved. Run the whole flow. Answers to the spec's open questions:
 - Threshold: 16/20 (80%) on the messages without a prefix, or the whole set if it stays small.
-- Prefixed messages: at most 3–4, including one `perf:` or `ci:` to test FR6.
-- Tie-break: a fixed priority order, written in the plan. "Fix typo in README" should come out as `docs`.
+- Prefixed messages: at most 3-4, including one perf: or ci: to test the unknown-prefix rule.
+- Tie-break: a fixed priority order, written in the plan. "Fix typo in README" should come out as docs.
 - Multi-line: subject line only.
 ```
 
@@ -38,10 +38,14 @@ The agent then writes the plan and tasks, implements them, runs the tests and th
 
 ## 4. Report the manual check
 
-Run the M1 steps from `tasks.md` yourself, then tell the agent the result:
+Run the M1 steps from `tasks.md` yourself, both the argument and the piped one, then tell the agent the result, for example:
 
 ```
-M1 passed: `docs` and `fix`, as expected.
+M1 passed: `docs` and `feat`, as expected.
 ```
 
 The agent ticks the last task and M1 only after this message.
+
+## 5. The final run
+
+You don't type anything here. After your M1 message, the agent should run all the tests and the eval again, log the eval as a new row, and go through the spec's requirements and success criteria, naming the check that covers each one. Only then should it call the spec complete.
