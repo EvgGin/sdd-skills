@@ -63,6 +63,9 @@ Open your project in Claude Code. Each step stops and waits for your review.
    Skim the list and check that nothing is missing its verification.
 4. **Build it.** "sdd-implement spec 001."
    The agent reports as it goes. At the end it hands you the manual checks, all at once.
+   If a check still fails after 3 fix attempts, the agent is told to stop and ask you.
+
+**Use one session per spec.** Start a new session for the next one. The spec files carry the context.
 
 Typos, config tweaks and one-line fixes can skip the whole cycle. Ask Claude to fix them directly.
 

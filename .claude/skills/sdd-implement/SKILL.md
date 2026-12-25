@@ -23,9 +23,15 @@ Execute `specs/<NNN-slug>/tasks.md` in order.
        check left unchecked, or
      - it's a test/eval task that passed.
    - An implementation task whose only verification is a manual check stays
-     unchecked until that check passes. Keep going with the next task.
+     unchecked until that check passes. Keep going with the next task. If a
+     later task depends on it, say so in the report and add
+     `(depends on pending M1)` to that task in tasks.md.
    - If a test fails or an eval falls below its threshold, fix the
      implementation and re-run — do not check the task off and move on.
+   - After 3 failed fix attempts on the same check, stop. Leave the task
+     unchecked, add `(blocked: <reason>)` to it in tasks.md, tell me what you
+     tried and what you think is wrong, and wait. Don't skip to the next
+     task. This applies in whole-flow mode too.
    - Never make a check pass by changing the check: don't delete, skip or
      weaken a test or eval, and don't lower its threshold or sample size.
      If a test or eval itself looks wrong, stop and ask; changing it is a
@@ -46,11 +52,24 @@ Execute `specs/<NNN-slug>/tasks.md` in order.
      off the passed manual checks and the tasks they verify.
    - If one fails, fix the implementation, re-run the automated tests and
      evals the fix touches, then ask me to repeat that manual check.
+     Re-verify any task marked as depending on it too.
    - Never run part of a manual check yourself and report it as passed.
 
-5. **When all tasks and manual checks are checked**, summarize what was
-   built and point to any Open Questions from spec.md or plan.md that are
-   still unresolved.
+5. **When all tasks and manual checks are checked, do one final
+   verification.** It closes the spec:
+   - Run the full test suite and every eval in plan.md, and record the eval
+     runs in `eval-results.md`.
+   - If anything fails, fix it (the 3-attempt limit applies) and repeat the
+     full run. If the fix touches something a manual check covers, ask me to
+     repeat that check first.
+   - Re-read spec.md. For every functional requirement and success criterion,
+     name the test, eval or manual check that covers it and its latest
+     result. If one has no passing check, say so.
+   - The spec is complete only if the last full run passed on the final code
+     and nothing in spec.md is left without a passing check.
+
+6. **Summarize** what was built and point to any Open Questions from spec.md
+   or plan.md that are still unresolved.
 
 ## eval-results.md format
 
@@ -89,6 +108,9 @@ the change; once I approve it, update spec.md, add a dated line under its
 implement)`), update plan.md and tasks.md if they're affected, then continue.
 
 ## Notes
+- Use one session per spec. If this session already worked on a different
+  spec, tell me and suggest a new session before continuing. The spec files
+  carry the context.
 - This is the only phase that writes production code — specify/plan/tasks
   never do.
 - Never mark an implementation task complete before its paired test, eval

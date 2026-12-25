@@ -58,6 +58,9 @@ Anything left unresolved that the plan phase needs to address.
    wait for my review. Do not proceed to `sdd-plan` automatically.
 
 ## Notes
+- Use one session per spec. If this session already worked on a different
+  spec, tell me and suggest a new session before continuing. The spec files
+  carry the context.
 - Keep requirements testable and implementation-agnostic.
 - If CLAUDE.md or a roadmap doc already lists this feature as a milestone,
   it's fine to reference that for scope, but still write the spec in this
